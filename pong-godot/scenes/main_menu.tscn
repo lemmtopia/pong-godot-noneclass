@@ -1,0 +1,46 @@
+[gd_scene load_steps=4 format=3 uid="uid://hlkalpc2eul8"]
+
+[ext_resource type="Script" uid="uid://bf0vvrqj807j2" path="res://scripts/main_menu.gd" id="1_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://d1nrv4nedcjse" path="res://assets/fundo.png" id="1_ekxnf"]
+[ext_resource type="FontFile" uid="uid://b4016h1as8nke" path="res://assets/IHATCS__.TTF" id="2_bqqt6"]
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_bqqt6")
+
+[node name="Fundo" type="Sprite2D" parent="."]
+z_index = -10
+position = Vector2(320, 180)
+texture = ExtResource("1_ekxnf")
+
+[node name="ScoreP1Label" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 228.0
+offset_top = 93.0
+offset_right = 420.0
+offset_bottom = 138.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_font_sizes/font_size = 38
+text = "Pong Godot"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SinglePlayerButton" type="Button" parent="."]
+offset_left = 252.0
+offset_top = 157.0
+offset_right = 389.0
+offset_bottom = 210.0
+text = "Single Player"
+
+[node name="MultiPlayerButton" type="Button" parent="."]
+offset_left = 252.0
+offset_top = 227.0
+offset_right = 389.0
+offset_bottom = 280.0
+text = "Mutli Player"
+
+[connection signal="pressed" from="SinglePlayerButton" to="." method="_on_single_player_button_pressed"]
+[connection signal="pressed" from="MultiPlayerButton" to="." method="_on_multi_player_button_pressed"]

@@ -1,0 +1,105 @@
+[gd_scene load_steps=11 format=3 uid="uid://0corsr7xa3op"]
+
+[ext_resource type="Texture2D" uid="uid://d1nrv4nedcjse" path="res://assets/fundo.png" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://cjb1tmtrju5sc" path="res://scenes/game_manager.tscn" id="1_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://ofkt4ohmyeqr" path="res://scenes/player.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://b1rcoq0kxe54k" path="res://scenes/ball.tscn" id="3_sugp2"]
+[ext_resource type="PackedScene" uid="uid://cgh4cta88c2n3" path="res://scenes/goal.tscn" id="4_jyhfs"]
+[ext_resource type="FontFile" uid="uid://b4016h1as8nke" path="res://assets/IHATCS__.TTF" id="6_tefeu"]
+[ext_resource type="Texture2D" uid="uid://273bcv47o4iu" path="res://assets/rosto.png" id="7_tipki"]
+[ext_resource type="Texture2D" uid="uid://bn0qmssvk428u" path="res://assets/bolinha_olho.png" id="8_85g3d"]
+[ext_resource type="Script" uid="uid://c6ua6tbdiuqb5" path="res://scripts/face.gd" id="8_choun"]
+[ext_resource type="AudioStream" uid="uid://sc1dr8iifl2q" path="res://assets/Sons alternativos para o jogo (esses são bons)/musica.ogg" id="10_choun"]
+
+[node name="Level" type="Node2D"]
+
+[node name="Game" parent="." instance=ExtResource("1_tbgi4")]
+
+[node name="Fundo" type="Sprite2D" parent="."]
+z_index = -10
+position = Vector2(320, 180)
+texture = ExtResource("1_o5qli")
+
+[node name="Player" parent="." node_paths=PackedStringArray("ball") instance=ExtResource("2_0wfyh")]
+position = Vector2(64, 180)
+is_player_one = true
+ball = NodePath("../Ball")
+follow_delay = 0.5
+
+[node name="Player2" parent="." node_paths=PackedStringArray("ball") instance=ExtResource("2_0wfyh")]
+position = Vector2(574, 180)
+ball = NodePath("../Ball")
+follow_delay = 0.02
+
+[node name="Ball" parent="." instance=ExtResource("3_sugp2")]
+position = Vector2(320, 180)
+move_speed = 400.0
+
+[node name="GoalP1" parent="." instance=ExtResource("4_jyhfs")]
+
+[node name="GoalP2" parent="." instance=ExtResource("4_jyhfs")]
+position = Vector2(640, 0)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ScoreP1Label" type="Label" parent="UI/Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_top = 5.0
+offset_right = -20.0
+offset_bottom = 39.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("6_tefeu")
+theme_override_font_sizes/font_size = 28
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ScoreP2Label" type="Label" parent="UI/Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 20.0
+offset_top = 5.0
+offset_right = 60.0
+offset_bottom = 39.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("6_tefeu")
+theme_override_font_sizes/font_size = 28
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Face" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(320, 117)
+texture = ExtResource("7_tipki")
+script = ExtResource("8_choun")
+
+[node name="Pupil" type="Sprite2D" parent="Face"]
+texture = ExtResource("8_85g3d")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_choun")
+volume_db = -25.0
+autoplay = true
+
+[connection signal="area_entered" from="GoalP1" to="Game" method="_on_goal_p_1_area_entered"]
+[connection signal="area_entered" from="GoalP2" to="Game" method="_on_goal_p_2_area_entered"]

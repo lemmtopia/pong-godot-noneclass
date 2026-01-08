@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://0sfmboic15kg"
+path="res://.godot/imported/Som da bola 5.wav-9433272b13fc4c9a3137d56f9c9c2ae6.sample"
+
+[deps]
+
+source_file="res://assets/Sons alternativos para o jogo (esses são bons)/Som da bola 5.wav"
+dest_files=["res://.godot/imported/Som da bola 5.wav-9433272b13fc4c9a3137d56f9c9c2ae6.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

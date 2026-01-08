@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://b3cny8ld2rhl5"]
+
+[ext_resource type="Script" uid="uid://b6syc7opekxob" path="res://scripts/victory_player.gd" id="1_1yqrw"]
+[ext_resource type="Texture2D" uid="uid://d1nrv4nedcjse" path="res://assets/fundo.png" id="1_w6g5n"]
+[ext_resource type="FontFile" uid="uid://b4016h1as8nke" path="res://assets/IHATCS__.TTF" id="2_1yqrw"]
+
+[node name="VictoryPlayer1" type="Node2D"]
+script = ExtResource("1_1yqrw")
+
+[node name="Fundo" type="Sprite2D" parent="."]
+z_index = -10
+position = Vector2(320, 180)
+texture = ExtResource("1_w6g5n")
+
+[node name="ScoreP1Label" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 228.0
+offset_top = 152.0
+offset_right = 420.0
+offset_bottom = 197.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_1yqrw")
+theme_override_font_sizes/font_size = 38
+text = "Player 1 Wins"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+offset_left = 252.0
+offset_top = 227.0
+offset_right = 389.0
+offset_bottom = 280.0
+text = "Restart Game"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
